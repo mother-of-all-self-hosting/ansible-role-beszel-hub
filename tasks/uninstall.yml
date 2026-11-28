@@ -72,6 +72,7 @@
               {{ beszel_hub_container_network }}
           register: beszel_hub_network_deletion_result
           changed_when: beszel_hub_container_network in beszel_hub_network_deletion_result.stdout
+          failed_when: beszel_hub_network_deletion_result.rc != 0 and 'not found' not in beszel_hub_network_deletion_result.stderr
 
 - name: Check existence of Beszel hub local data path
   ansible.builtin.stat:
