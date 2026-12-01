@@ -82,6 +82,9 @@
     mode: "0644"
   register: beszel_hub_systemd_service_result
 
+- name: Determine whether Beszel hub container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Beszel hub needs a restart
   ansible.builtin.set_fact:
     beszel_hub_restart_necessary: >-
@@ -92,4 +95,5 @@
         or beszel_hub_network_creation_result_ansible_module.changed | default(false)
         or beszel_hub_network_creation_result_command.changed | default(false)
         or beszel_hub_systemd_service_result.changed | default(false)
+        or beszel_hub_container_stale | bool
       }}
