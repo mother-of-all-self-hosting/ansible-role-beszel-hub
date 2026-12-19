@@ -22,6 +22,8 @@ beszel_hub_socket_path: "{{ beszel_hub_base_path }}/socket"
 # renovate: datasource=docker depName=henrygd/beszel versioning=semver
 beszel_hub_version: 0.21.2
 
+beszel_hub_architecture: amd64
+
 beszel_hub_uid: ""
 beszel_hub_gid: ""
 
