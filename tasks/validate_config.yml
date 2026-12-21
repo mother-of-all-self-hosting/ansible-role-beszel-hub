@@ -13,6 +13,8 @@
   when: "lookup('ansible.builtin.varnames', ('^' + item.old + '$'), wantlist=True) | length > 0"
   with_items:
     - { "old": "beszel_hub_app_url", "new": "beszel_hub_environment_variables_app_url" }
+    - { "old": "beszel_hub_http_header_xss_protection", "new": "<removed> (deprecated; use beszel_hub_http_header_content_security_policy instead)" }
+    - { "old": "beszel_hub_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: Fail if required Beszel hub settings not defined
   ansible.builtin.fail:
