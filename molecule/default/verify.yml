@@ -158,7 +158,7 @@
         # Whatever went wrong, the reason is almost always in the systemd service log.
         - name: Retrieve the Beszel hub systemd service log
           ansible.builtin.command:
-            cmd: journalctl --no-pager --output=cat --unit=bentopdf.service
+            cmd: journalctl --no-pager --output=cat --unit=beszel-hub.service
           register: beszel_hub_service_log
           changed_when: false
 
