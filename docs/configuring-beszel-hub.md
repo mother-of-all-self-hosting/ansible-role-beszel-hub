@@ -239,7 +239,7 @@ Since this role typically runs The Beszel hub behind a reverse proxy (e.g. Traef
 To adjust the list of trusted proxies, add the following configuration to your `vars.yml` file (adapt to your needs):
 
 ```yaml
-:
+beszel_hub_environment_variable_trusted_proxy_ips:
   - 127.0.0.0/8
   - ::1/128
 ```
