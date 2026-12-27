@@ -87,6 +87,9 @@ beszel_hub_container_labels_traefik_priority: 0
 beszel_hub_container_labels_traefik_entrypoints: web-secure
 beszel_hub_container_labels_traefik_tls: "{{ beszel_hub_container_labels_traefik_entrypoints != 'web' }}"
 beszel_hub_container_labels_traefik_tls_certResolver: default  # noqa var-naming
+beszel_hub_container_labels_traefik_middleware_basic_auth_enabled: false
+# See: https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/basicauth/
+beszel_hub_container_labels_traefik_middleware_basic_auth_users: ""
 
 # beszel_hub_container_labels_tsdproxy_enabled controls whether labels for TSDProxy will be attached to the container,
 # so that the hub becomes reachable in your Tailscale network (tailnet) at `https://<name>.<tailnet>.ts.net`.
